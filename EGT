@@ -1,0 +1,68 @@
+#include <stdio.h>
+
+void Sorting(double arr[], int size)
+{ 
+	double temp;
+	for (int i = 0; i < size - 1; i++)
+	{
+		for (int j = 0; j < size - 1; j++)
+		{
+			if (arr[j] > arr[j + 1])
+			{
+				temp = arr[j];
+				arr[j] = arr[j + 1];
+				arr[j + 1] = temp;
+			}
+		}
+	}
+}
+
+int main(void)
+{
+	double dArrEngATemp[5] = { 612.5, 618.0, 615.3, 620.1, 616.4 };
+	double dArrEngBTemp[5] = { 605.2, 640.8, 598.7, 652.3, 610.0 };
+	double dArrEngCTemp[5] = { 630.0, 628.4, 633.9, 631.2, 629.5 };
+
+	const char* stringName[3] = { "ENG-A", "ENG-B", "ENG-C" };
+	double* dEgt[3] = { dArrEngATemp, dArrEngBTemp, dArrEngCTemp };
+
+	double min[3], max[3], range[3];
+	double sorted[5];
+
+	for (int i = 0; i < 3; i++)
+	{
+		for (int j = 0; j < 5; j++)
+		{
+			sorted[j] = dEgt[i][j];
+		}
+		Sorting(sorted, 5);
+
+		min[i] = sorted[0];
+		max[i] = sorted[4];
+		range[i] = max[i] - min[i];
+	}
+
+	printf("Engine     #1     #2     #3     #4     #5     |  min   max   Range\n");
+	for (int i = 0; i < 3; i++)for (int i = 0; i < 3; i++)
+	{
+		printf("%_8s ", stringName[i]);
+		for (int j = 0; j < 5; j++)
+		{
+			printf("%6.1f ", dEgt[i][j]);
+		}
+		printf("| %6.1f %6.1f %6.1f\n", min[i], max[i], range[i]);
+	}
+
+	int max_idx = 0;
+	for (int i = 1; i < 3; i++)
+	{
+		if (range[i] > range[max_idx])
+		{
+			max_idx = i;
+		}
+	}
+
+	printf("\nLargest variation : %s (%.lf deg C)\n", stringName[max_idx], range[max_idx]);
+
+	return 0;
+}
