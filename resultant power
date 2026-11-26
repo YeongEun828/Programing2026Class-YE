@@ -1,0 +1,73 @@
+#include <stdio.h>
+#include <math.h>
+
+double CalcMagnitude(double fx, double fy, double fz)
+{
+	return sqrt(fx * fx + fy * fy + fz * fz);
+}
+
+void Sorting(double* mag, int* idx, int size)
+{
+	int i, j;
+	double temp_mag;
+	int temp_idx;
+
+	for (i = 0; i < size - 1; i++)
+	{
+		for (j = 0; j < size - 1 - i; j++)
+		{
+			if (*(mag + j) < *(mag + j + 1))
+			{
+				temp_mag = *(mag + j);
+				*(mag + j) = *(mag + j + 1);
+				*(mag + j + 1) = temp_mag;
+
+				temp_idx = *(idx + j);
+				*(idx + j) = *(idx + j + 1);
+				*(idx + j + 1) = temp_idx;
+			}
+		}
+	}
+}
+
+int main(void)
+{
+	const char* strCableName[4] = { "Cable1", "Cable2", "Cable3", "Cable4" };
+
+	double dArrCableForce[4][3] =
+	{
+		{ 120.0, 50.0, -30.0 },
+		{ -80.0, 140.0, 60.0 },
+		{ 45.0, -95.0, 110.0 },
+		{ -60.0, -70.0, -150.0 }
+	};
+	double mag[4];
+	double sorted_mag[4];
+	int cable_idx[4] = { 0, 1, 2, 3 };
+	double sum_fx = 0.0, sum_fy = 0.0, sum_fz = 0.0;
+
+	for (int i = 0; i < 4; i++)
+	{
+		sum_fx += dArrCableForce[i][0];
+		sum_fy += dArrCableForce[i][1];
+		sum_fz += dArrCableForce[i][2];
+
+		mag[i] = CalcMagnitude(dArrCableForce[i][0], dArrCableForce[i][1], dArrCableForce[i][2]);
+		sorted_mag[i] = mag[i];
+	}
+
+	double res_mag = CalcMagnitude(sum_fx, sum_fy, sum_fz);
+	Sorting(sorted_mag, cable_idx, 4);
+
+	printf("%-9s %-8s %-8s %-8s %-8s\n", "Force", "Fx", "Fy", "Fz", "|F| |N|");
+	for (int i = 0; i < 4; i++)
+	{
+		printf("%-9s %-8.1f %-8.1f %-8.1f %-8.1f\n", *(strCableName + i), dArrCableForce[i][0], dArrCableForce[i][1], dArrCableForce[i][2], *(mag + i));
+
+	}
+
+	printf("\n%-9s %-8.1f %-8.1f %-8.1f %-8.1f\n", "Resultant", sum_fx, sum_fy, sum_fz, res_mag);
+	printf("\nLargest force: %s, (%.lf N) \n", *(strCableName + cable_idx[0]), *(sorted_mag + 0));
+
+	return 0;
+}
